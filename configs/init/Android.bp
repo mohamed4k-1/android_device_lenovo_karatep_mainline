@@ -1,0 +1,17 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.karatep_mainline.rc",
+    src: "init.karatep_mainline.rc",
+    sub_dir: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "ueventd.karatep_mainline.rc",
+    src: "ueventd.karatep_mainline.rc",
+    vendor: true,
+}
