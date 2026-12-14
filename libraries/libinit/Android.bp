@@ -1,0 +1,11 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_static {
+    name: "init_karatep_mainline",
+    srcs: ["init_karatep_mainline.cpp"],
+    defaults: ["init_mainline_common_defaults"],
+}
