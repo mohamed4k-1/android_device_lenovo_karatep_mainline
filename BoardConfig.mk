@@ -57,7 +57,6 @@ TARGET_KERNEL_CONFIG_EXT := \
     kernel/mainline/configs/fragments/android-base-conditional/CONFIG_ARM64-y.config \
     kernel/mainline/configs/fragments/common.config \
     kernel/mainline/configs/fragments/y/compressed-firmware.config \
-    kernel/mainline/configs/fragments/y/compressed-modules.config \
     kernel/mainline/configs/fragments/y/fbcon.config \
     kernel/mainline/configs/fragments/n/disable-clang-hardening-features.config \
     kernel/mainline/configs/fragments/n/faster-build-time.config \
