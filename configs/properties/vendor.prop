@@ -1,5 +1,8 @@
 # Remoteproc
 vendor.remoteproc.4080000_remoteproc.ignore=1
 
+# Sensors
+vendor.sensors.wait_for_sensors=4
+
 # ZRAM
 persist.sys.zram_enabled=1

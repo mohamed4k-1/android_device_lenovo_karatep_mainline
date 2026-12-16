@@ -9,3 +9,10 @@ install_symlink {
     installed_location: "firmware/qcom/msm8937/lenovo/karatep/WCNSS_qcom_wlan_nv.bin",
     symlink_target: "/mnt/vendor/persist/WCNSS_qcom_wlan_nv.bin",
 }
+
+install_symlink {
+    name: "karatep_sns_reg_board_symlink",
+    vendor: true,
+    installed_location: "firmware/qcom/sensors/sns.reg-lenovo,karatep",
+    symlink_target: "/mnt/vendor/persist/sensors/sns.reg",
+}
