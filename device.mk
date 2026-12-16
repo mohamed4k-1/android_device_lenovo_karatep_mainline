@@ -12,8 +12,10 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
 # Audio
-# TODO(maintainer): Add a board-specific lenovo-karatep UCM profile once captured.
 TARGET_AUDIO_MAINLINE_UCM_PROFILES := msm8937-qrd
+
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf
 
 # Bootanimation
 TARGET_BOOTANIMATION_HALF_RES := true
@@ -70,6 +72,14 @@ PRODUCT_COPY_FILES += \
 
 # Scoped Storage
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
+
+# Sensors
+PRODUCT_PACKAGES += \
+    android.hardware.sensor.accelerometer.prebuilt.xml \
+    android.hardware.sensor.compass.prebuilt.xml \
+    android.hardware.sensor.gyroscope.prebuilt.xml \
+    android.hardware.sensor.light.prebuilt.xml \
+    android.hardware.sensor.proximity.prebuilt.xml
 
 # Shipping API level
 TARGET_FOLLOWS_LATEST_SHIPPING_API_LEVEL := true

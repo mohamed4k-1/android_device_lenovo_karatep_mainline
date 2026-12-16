@@ -1,8 +1,5 @@
 # Remoteproc
 vendor.remoteproc.4080000_remoteproc.ignore=1
 
-# Sensors
-vendor.sensors.backends=iio,mock
-
 # ZRAM
 persist.sys.zram_enabled=1
