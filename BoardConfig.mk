@@ -3,8 +3,6 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-TARGET_INITIAL_BRINGUP := true
-
 # Inherit from mainline/qcom-common
 include device/mainline/qcom-common/BoardConfigMainlineQcomCommon.mk
 
@@ -31,6 +29,10 @@ BOARD_KERNEL_CMDLINE := \
     console=tty0 \
     lk2nd.pass-ramoops=zap \
     pd_ignore_unused
+
+BOARD_KERNEL_CMDLINE += \
+    androidboot.selinux=permissive \
+    audit=0
 
 # Display
 TARGET_SCREEN_DENSITY := 480
