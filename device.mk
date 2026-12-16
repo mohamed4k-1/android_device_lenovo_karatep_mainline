@@ -12,10 +12,11 @@ $(call inherit-product, device/mainline/qcom-common/mainline_qcom-common.mk)
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
 # Audio
-TARGET_AUDIO_MAINLINE_UCM_PROFILES := msm8937-qrd
+TARGET_AUDIO_MAINLINE_UCM_PROFILES := base
 
 PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf
+    $(DEVICE_PATH)/configs/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/conf.d/lenovo-karatep/lenovo-karatep.conf \
+    $(DEVICE_PATH)/configs/ucm2/Lenovo/karatep/HiFi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/alsa/ucm2/Lenovo/karatep/HiFi.conf
 
 # Bootanimation
 TARGET_BOOTANIMATION_HALF_RES := true
