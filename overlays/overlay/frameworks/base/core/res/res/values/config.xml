@@ -8,6 +8,6 @@
     <!-- Is the notification LED intrusive? Used to decide if there should be a disable option -->
     <bool name="config_intrusiveNotificationLed">true</bool>
 
-    <!-- Keep software navigation bar enabled during initial bringup until capacitive ts_vkeys is verified on hardware -->
-    <bool name="config_showNavigationBar">true</bool>
+    <!-- Hardware capacitive keys (ts_vkeys) are used instead of the software navigation bar -->
+    <bool name="config_showNavigationBar">false</bool>
 </resources>

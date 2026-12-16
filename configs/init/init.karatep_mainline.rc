@@ -22,5 +22,4 @@ on late-fs
 
 # Touchscreen virtual keys
 on boot
-    start ts_vkeys
     start vendor.ts_vkeys

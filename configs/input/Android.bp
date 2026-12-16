@@ -8,3 +8,9 @@ prebuilt_usr_keylayout {
     src: "ts_vkeys.kl",
     device_specific: true,
 }
+
+prebuilt_etc {
+    name: "excluded-input-devices.xml",
+    src: "excluded-input-devices.xml",
+    vendor: true,
+}

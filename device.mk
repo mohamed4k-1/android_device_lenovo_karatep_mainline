@@ -49,6 +49,7 @@ $(call soong_config_set,mainline_common_libinit,set_properties_from,devicetree)
 
 # Input
 PRODUCT_PACKAGES += \
+    excluded-input-devices.xml \
     ts_vkeys.kl
 
 TARGET_TOUCHSCREEN_HAS_VIRTUAL_KEYS := true
