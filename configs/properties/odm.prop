@@ -20,3 +20,6 @@ vendor.ts_vkeys.back.x=800
 vendor.ts_vkeys.back.y=2040
 vendor.ts_vkeys.back.key_code=158
 vendor.ts_vkeys.names=menu,home,back
+
+# Camera
+vendor.camera.default_internal=true

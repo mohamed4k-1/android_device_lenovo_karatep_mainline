@@ -18,6 +18,8 @@ drm_exec
 drm_gpuvm
 drm_kms_helper
 gpu_sched
+i2c_qcom_cci
+imx219
 libarc4
 mac80211
 mc
@@ -37,6 +39,7 @@ q6routing
 q6voice
 q6voice_common
 q6voice_dai
+qcom_camss
 qcom_common
 qcom_memshare
 qcom_pbs
