@@ -20,15 +20,19 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
 
-# Touchscreen virtual keys & CPU cluster cpusets
+# Touchscreen virtual keys, CPU cluster cpusets, and GPU devfreq
 on boot
     start vendor.ts_vkeys
 
-    # Keep background/restricted tasks on efficiency cluster (cpu4-7, 1.09 GHz)
-    # so UI/foreground threads retain priority on the fast cluster (cpu0-3, 1.40 GHz).
+    # Keep background/restricted tasks on efficiency cluster (cpu1-4, 1.09 GHz)
+    # so UI/foreground threads retain priority on the fast cluster (cpu0,5-7, 1.40 GHz).
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground_window/cpus 0-7
     write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/background/cpus 4-7
-    write /dev/cpuset/system-background/cpus 4-7
-    write /dev/cpuset/restricted/cpus 4-7
+    write /dev/cpuset/background/cpus 1-4
+    write /dev/cpuset/system-background/cpus 1-4
+    write /dev/cpuset/restricted/cpus 1-4
+
+    # Prevent simple_ondemand from stalling Adreno 505 at 19.2 MHz between frames.
+    write /sys/class/devfreq/1c00000.gpu/min_freq 216000000
+    write /sys/class/devfreq/1c00000.gpu/polling_interval 10
