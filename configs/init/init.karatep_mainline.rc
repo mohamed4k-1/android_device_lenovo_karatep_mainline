@@ -24,11 +24,11 @@ on late-fs
 on boot
     start vendor.ts_vkeys
 
-    # Keep background/restricted tasks on efficiency cluster (cpu1-4, 1.09 GHz)
-    # so UI/foreground threads retain priority on the fast cluster (cpu0,5-7, 1.40 GHz).
+    # Keep background/restricted tasks on efficiency cluster (cpu0-3, 1.09 GHz)
+    # so UI/foreground threads retain priority on the fast cluster (cpu4-7, 1.40 GHz).
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/foreground_window/cpus 0-7
     write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/background/cpus 1-4
-    write /dev/cpuset/system-background/cpus 1-4
-    write /dev/cpuset/restricted/cpus 1-4
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
