@@ -82,6 +82,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensor.accelerometer.prebuilt.xml \
     android.hardware.sensor.compass.prebuilt.xml \
     android.hardware.sensor.gyroscope.prebuilt.xml \
+    android.hardware.sensor.light.prebuilt.xml \
     android.hardware.sensor.proximity.prebuilt.xml
 
 # Shipping API level

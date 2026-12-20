@@ -2,7 +2,7 @@
 vendor.remoteproc.4080000_remoteproc.ignore=1
 
 # Sensors
-vendor.sensors.wait_for_sensors=4
+vendor.sensors.wait_for_sensors=5
 
 # SurfaceFlinger / Graphics
 debug.sf.disable_backpressure=1
