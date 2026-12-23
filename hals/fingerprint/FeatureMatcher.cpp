@@ -16,7 +16,7 @@ namespace {
 
 constexpr int kPatchRadius = 15;
 constexpr int kMaxKeypoints = 250;
-constexpr int kFastThreshold = 14;
+constexpr int kFastThreshold = 10;
 constexpr int kAngleBins = 32;
 constexpr int kRotationHistBins = 16;
 constexpr int kNumBriefBits = 256;
