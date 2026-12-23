@@ -17,6 +17,7 @@ drm_display_helper
 drm_exec
 drm_gpuvm
 drm_kms_helper
+dw9768
 gpu_sched
 i2c_qcom_cci
 imx219
@@ -59,6 +60,7 @@ qcom_sns_reg
 qcom_wcnss_pil
 rfkill
 rng_core
+s5k2xx
 snd_q6dsp_common
 snd_soc_apq8016_sbc
 snd_soc_aw87319
