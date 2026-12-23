@@ -5,3 +5,7 @@
 
 firmware_directories /vendor/firmware_mnt/image/ /odm/firmware/
 modalias_handling enabled
+
+# Fingerprint (FPC1022/1035 over spi-gpio)
+/dev/gpiochip0 0660 system system
+/dev/spidev0.0 0660 system system

@@ -1,0 +1,33 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "android.hardware.biometrics.fingerprint-service.karatep",
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["fingerprint-karatep.rc"],
+    vintf_fragments: ["fingerprint-karatep.xml"],
+    srcs: [
+        "FeatureMatcher.cpp",
+        "Fingerprint.cpp",
+        "FpcSensor.cpp",
+        "Session.cpp",
+        "TemplateStore.cpp",
+        "main.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "android.hardware.biometrics.common-V4-ndk",
+        "android.hardware.biometrics.fingerprint-V5-ndk",
+        "android.hardware.keymaster-V4-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+}

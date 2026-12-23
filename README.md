@@ -17,7 +17,7 @@ Initial Stage 1-2 bringup (`TARGET_INITIAL_BRINGUP := true`, permissive SELinux)
 | Audio | | `msm8937-qdsp6` / `wcd_codec` configured; `aw87319` SPK PA & UCM profile pending verification |
 | Wi-Fi / Bluetooth | | `wcn3620` / WCNSS configured (`wcn36xx` closed-loop TX power fix in kernel); needs firmware blobs (`FIRMWARE.md`) |
 | Camera | | Front `imx219` + rear `s5k3p3` (`s5k2xx`) + `dw9767` VCM (`dw9768`) + dual-tone flash LED labels wired in kernel (`msm89x7/7.1.3`); untested on Android 17 |
-| Fingerprint | no | `spi-gpio` `/dev/spidev0.0` bus (`spidev.bufsiz=16384`) wired in kernel; Android AIDL Fingerprint HAL still needed |
+| Fingerprint | | `hals/fingerprint` AIDL V5 service over `spi-gpio` `/dev/spidev0.0` (`CONVENIENCE` / Class 1, pure-C++ matcher); untested on Android 17 |
 | Sensors | | `qcom_smgr` accel, gyro, mag, prox, and secondary ALS wired in kernel (`vendor.sensors.wait_for_sensors=5`) |
 | Modem | no | Suppressed via `vendor.remoteproc.4080000_remoteproc.ignore=1` during bringup |
 | Charging | | `qcom-smbchg` + `pmi8950_fg` configured (`4000 mAh`) |
@@ -83,8 +83,10 @@ Physical GPT layout (no dynamic partitions / no super):
   are not included; follow `device/mainline/qcom-common/docs/FIRMWARE.md`.
 - `fpc1022/1035` fingerprint sensor has working `/dev/spidev0.0` access
   via `spi-gpio` (`gpio20..23`, `spidev.bufsiz=16384`, `gpio8` reset,
-  `gpio9` IRQ), verified on Linux 7.1.3, but still needs an Android
-  Biometrics/Fingerprint AIDL HAL.
+  `gpio9` IRQ), verified on Linux 7.1.3. `hals/fingerprint` implements a
+  Class 1 (`CONVENIENCE`) AIDL V5 HAL with a pure-C++ oriented-BRIEF
+  matcher, not yet built or tuned on Android 17 hardware (SELinux rules
+  will also be needed before enforcing).
 - `sx9310` SAR sensor and notification green LED (`pmi8950_pwm`) require
   follow-up enablement.
 - Rear camera (`s5k3p3` + `dw9767` VCM), `focaltech.kl` capacitive nav
