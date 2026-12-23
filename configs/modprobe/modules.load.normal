@@ -68,6 +68,7 @@ snd_soc_msm8916_analog
 snd_soc_msm8916_digital
 snd_soc_qcom_common
 snd_soc_simple_amplifier
+spidev
 ubwc_config
 v4l2_mem2mem
 venus_core

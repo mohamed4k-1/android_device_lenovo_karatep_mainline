@@ -28,7 +28,8 @@ BOARD_KERNEL_CMDLINE := \
     clk_ignore_unused \
     console=tty0 \
     lk2nd.pass-ramoops=zap \
-    pd_ignore_unused
+    pd_ignore_unused \
+    spidev.bufsiz=16384
 
 BOARD_KERNEL_CMDLINE += \
     androidboot.selinux=permissive \
