@@ -4,8 +4,8 @@
 //
 
 prebuilt_usr_keylayout {
-    name: "ts_vkeys.kl",
-    src: "ts_vkeys.kl",
+    name: "focaltech.kl",
+    src: "focaltech.kl",
     device_specific: true,
 }
 

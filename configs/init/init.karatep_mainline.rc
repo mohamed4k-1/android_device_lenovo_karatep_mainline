@@ -20,10 +20,8 @@ on late-fs
     # Mount RW partitions which need run fsck
     mount_all --late
 
-# Touchscreen virtual keys & CPU cluster cpusets
+# CPU cluster cpusets
 on boot
-    start vendor.ts_vkeys
-
     # Keep background/restricted tasks on efficiency cluster (logical cpu1-4,
     # reg 0x0-0x3, 1.09 GHz) so UI/foreground threads retain priority on the
     # fast cluster (logical cpu0,5-7, reg 0x100-0x103, 1.40 GHz). Boot CPU 0x100
