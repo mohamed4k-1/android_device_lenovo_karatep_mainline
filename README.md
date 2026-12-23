@@ -10,15 +10,15 @@ Initial Stage 1-2 bringup (`TARGET_INITIAL_BRINGUP := true`, permissive SELinux)
 
 | Feature | Works | Notes |
 |---------|-------|-------|
-| Boot | | Initial bringup, untested on hardware |
-| Display | | Panel drivers generated (`hx8399c-tm`, `hx8399c-yas`, `ili7807d-djn`, `nt35596-tm`); `pmi8950_wled` backlight |
-| Touch | | FocalTech `edt-ft5x06` (`0x38`) with kernel capacitive nav keys (`focaltech.kl`) |
+| Boot | yes | Boots Android 17 (`CP2A.260605.016`, kernel `7.1.3-msm89x7`) cleanly via `lk2nd` |
+| Display | yes | `nt35596-tm` verified live (1080x1920 @ 60 Hz, `sysmem` required for Adreno 505); `vendor.hwc.drm.scale_with_gpu=1` enables DPU `DEVICE` overlays |
+| Touch | yes | FocalTech `edt-ft5x06` (`0x38`, 400 kHz I2C) + capacitive nav keys (`focaltech.kl`) verified live |
 | Keys | | Volume Up (`tlmm 91`), Volume Down (`pm8937_resin`) |
 | Audio | | `msm8937-qdsp6` / `wcd_codec` configured; `aw87319` SPK PA & UCM profile pending verification |
-| Wi-Fi / Bluetooth | | `wcn3620` / WCNSS configured (`wcn36xx` closed-loop TX power fix in kernel); needs firmware blobs (`FIRMWARE.md`) |
-| Camera | | Front `imx219` + rear `s5k3p3` (`s5k2xx`) + `dw9767` VCM (`dw9768`) + dual-tone flash LED labels wired in kernel (`msm89x7/7.1.3`); untested on Android 17 |
-| Fingerprint | | `hals/fingerprint` AIDL V5 service over `spi-gpio` `/dev/spidev0.0` (`CONVENIENCE` / Class 1, pure-C++ matcher); untested on Android 17 |
-| Sensors | | `qcom_smgr` accel, gyro, mag, prox, and secondary ALS wired in kernel (`vendor.sensors.wait_for_sensors=5`) |
+| Wi-Fi / Bluetooth | yes | Wi-Fi (`wcn3620`, `7c6dacf` closed-loop TX fix) verified working; needs firmware blobs (`FIRMWARE.md`) |
+| Camera | partial | Both cameras (`s5k3p3` rear + `dw9767` VCM, `imx219` front) and flash LEDs (`amber:flash`, `white:torch`) enumerate; image quality still needs tuning |
+| Fingerprint | yes | `hals/fingerprint` AIDL V5 over `spi-gpio` `/dev/spidev0.0` (`CONVENIENCE` / Class 1); enrollment and unlock verified live (`kFastThreshold=10`) |
+| Sensors | yes | All 5 `qcom_smgr` IIO sensors (`accel`, `gyro`, `mag`, `prox`, `qcom-smgr-light`) live in `sensorservice` |
 | Modem | no | Suppressed via `vendor.remoteproc.4080000_remoteproc.ignore=1` during bringup |
 | Charging | | `qcom-smbchg` + `pmi8950_fg` configured (`4000 mAh`) |
 
@@ -59,6 +59,7 @@ Uses the required Android mainline patches from
 | `arm64: dts: qcom: msm8937-lenovo-karatep: add spi-gpio bus for FPC sensor` | Exposes `/dev/spidev0.0` (BLSP2 QUP2 is TZ-locked) | `msm89x7/7.1.3` (`04cd61a`) |
 | `arm64: dts: qcom: msm8937-lenovo-karatep: fix camera sensor rotations` | Front `90` / rear `270` DT rotations | `msm89x7/7.1.3` (`ba2b1ef`) |
 | `arm64: dts: qcom: msm8937-lenovo-karatep: fix dual-tone flash LED labels` | Labels `amber:flash` (`led@0`) and `white:torch` (`led@1`) | `msm89x7/7.1.3` (`084afd5`) |
+| `drm/msm: tear down legacy shared GPU VMAs on last handle close` | Fixes ~2.65 GiB scanout BO / `Shmem` leak on shared VM | `msm89x7/7.1.3` (`c168a22e`) |
 
 ## Partitions
 
@@ -81,20 +82,22 @@ Physical GPT layout (no dynamic partitions / no super):
 
 - Proprietary firmware blobs (`adsp`, `modem`, `wcnss`, `venus`, `a506_zap`)
   are not included; follow `device/mainline/qcom-common/docs/FIRMWARE.md`.
-- `fpc1022/1035` fingerprint sensor has working `/dev/spidev0.0` access
-  via `spi-gpio` (`gpio20..23`, `spidev.bufsiz=16384`, `gpio8` reset,
-  `gpio9` IRQ), verified on Linux 7.1.3. `hals/fingerprint` implements a
-  Class 1 (`CONVENIENCE`) AIDL V5 HAL with a pure-C++ oriented-BRIEF
-  matcher, not yet built or tuned on Android 17 hardware (SELinux rules
-  will also be needed before enforcing).
+- `fpc1022/1035` fingerprint HAL (`hals/fingerprint`) is Class 1
+  (`CONVENIENCE`, no TEE/Keymint attestation). Enrollment and unlock work
+  live on Android 17 (`kFastThreshold=10` extracts 26-155 features per
+  press); re-enrolling after updating from `kFastThreshold=14` improves
+  hit rate. SELinux policy is still needed before switching from
+  permissive to enforcing.
 - `sx9310` SAR sensor and notification green LED (`pmi8950_pwm`) require
   follow-up enablement.
-- Rear camera (`s5k3p3` + `dw9767` VCM), `focaltech.kl` capacitive nav
-  keys, and `spidev` config are synced from Linux 7.1.3 / Nura and have
-  not yet been built or verified on Android 17 hardware.
-- `wcn36xx` Wi-Fi fix (`7c6dacf`), `a5xx` GPU reset/OPP fixes, and
-  `400 kHz` I2C are inherited from `msm89x7/7.1.3` and verified on Linux
-  7.1.3; they have not yet been tested in an Android 17 build.
-- `TODO(maintainer)`: verify `focaltech.kl` capacitive key events and
-  capture/verify the board-specific `alsa-ucm-conf` profile for
-  `lenovo-karatep`.
+- Both cameras (`s5k3p3` rear + `dw9767` VCM, `imx219` front) enumerate
+  in `media.camera`, but camera image quality still needs tuning.
+- Adreno 505 requires `vendor.mesa.fd.mesa.debug=sysmem` (set by
+  `msm_drm_quirks`); clearing it to test GMEM caused visual glitches and
+  worse `SystemUI` latency.
+- `vendor.hwc.drm.scale_with_gpu=1` fixed `10,338 / 15,942` failed DRM
+  atomic tests (`Composition efficiency: 19.2% -> 68.7%`, `SystemUI`
+  jank `54% -> 34%`). A single screen freeze was observed right after a
+  live `wm density 400` reload; monitor stability on fresh builds.
+- `TODO(maintainer)`: verify/tune the board-specific `alsa-ucm-conf`
+  profile for `lenovo-karatep`.
