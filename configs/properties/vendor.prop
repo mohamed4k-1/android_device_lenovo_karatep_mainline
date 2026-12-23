@@ -11,6 +11,9 @@ debug.sf.latch_unsignaled=1
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.supports_background_blur=0
 ro.surface_flinger.use_context_priority=true
+# Mainline dpu1 has no QSEED2/RGB scaler on MSM8937; scale on GPU so
+# unscaled UI layers can use hardware DEVICE planes instead of falling back.
+vendor.hwc.drm.scale_with_gpu=1
 
 # ZRAM
 persist.sys.zram_enabled=1
