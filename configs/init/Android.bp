@@ -15,3 +15,9 @@ prebuilt_etc {
     src: "ueventd.karatep_mainline.rc",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.karatep_start_wcnss.sh",
+    src: "init.karatep_start_wcnss.sh",
+    vendor: true,
+}

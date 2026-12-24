@@ -1,5 +1,8 @@
 # Remoteproc
 vendor.remoteproc.4080000_remoteproc.ignore=1
+# Defer WCNSS start until modem (4080000.remoteproc) is running to avoid the
+# sysmon race that causes wcn36xx hal_start failed with fw status=38.
+vendor.remoteproc.a204000_remoteproc.ignore=1
 
 # Sensors
 vendor.sensors.wait_for_sensors=5

@@ -35,3 +35,15 @@ on boot
 
     # Single-page swap-in for lz4 zram instead of reading 8 pages (32 KiB).
     write /proc/sys/vm/page-cluster 0
+
+    # Start WCNSS after modem remoteproc settles to avoid sysmon race
+    # (qcom-wcnss-pil unexpected sysmon response -> wcn36xx fw status=38).
+    start vendor.karatep_start_wcnss
+
+service vendor.karatep_start_wcnss /vendor/bin/init.karatep_start_wcnss.sh
+    class late_start
+    user root
+    group root
+    seclabel u:r:vendor_start_remoteproc:s0
+    oneshot
+    disabled

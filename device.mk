@@ -42,6 +42,7 @@ PRODUCT_PACKAGES += \
     fstab.karatep_mainline \
     fstab.karatep_mainline.ramdisk \
     init.karatep_mainline.rc \
+    init.karatep_start_wcnss.sh \
     ueventd.karatep_mainline.rc
 
 PRODUCT_PACKAGES += \
